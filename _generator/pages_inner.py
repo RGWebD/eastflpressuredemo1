@@ -39,7 +39,7 @@ def group_page(gi):
     sib=''.join(f'<a class="sib" href="services/{x["slug"]}.html"><span class="svc-ic">{I[x["icon"]]}</span><b>{E(x["name"])}</b>{I["arrow"]}</a>' for x in GROUPS if x is not g)
     hk=g['hero']
     body=phero(f'Service · 0{gi+1}',E(g['name']),E(g['lead']),hk,pos='50% 45%')+f'''
-<section class="sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">What’s included</p><h2>{E(g["tag"])}</h2></div><div class="incs">{its}</div></div></section>
+<section class="sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">{E(g["tag"])}</p><h2>What’s included</h2></div><div class="incs">{its}</div></div></section>
 <section class="sec ba-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">Real jobs</p><h2>Before &amp; after</h2><a class="link" href="results.html">All before &amp; afters {I["arrow"]}</a></div><div class="ba-grid">{pairs}</div>
 <div class="gphs">{phs}</div></div></section>
 {rvh}
@@ -94,7 +94,7 @@ def areas():
     def pl(pts): return ' '.join(f'{x},{y}' for x,y in (P(a,b) for a,b in pts))
     cx=P(30.71,-81.44)
     ocean='M'+' L'.join(f'{x},{y}' for x,y in (P(a,b) for a,b in coast))+' L1000,700 L1000,0Z'
-    pins=''.join(f'<g class="ap" style="--i:{i}" transform="translate({P(la,ln)[0]} {P(la,ln)[1]})"><circle class="ap-r" r="18"/><circle r="8"/><text x="14" y="-12">{E(n)}</text></g>' for i,(n,la,ln,_) in enumerate(AREAS))
+    pins=''.join(f'<g class="ap" style="--i:{i}" transform="translate({P(la,ln)[0]} {P(la,ln)[1]})"><circle class="ap-r" r="18"/><circle r="8"/><text x="{-14 if P(la,ln)[0]>780 else 14}" y="-12" class="{"end" if P(la,ln)[0]>780 else ""}">{E(n)}</text></g>' for i,(n,la,ln,_) in enumerate(AREAS))
     jx,jy=P(30.332,-81.656)
     svg=f'''<svg class="amap" viewBox="0 0 1000 700" role="img" aria-label="Stylized map of the service area around Jacksonville">
 <rect width="1000" height="700" fill="#0b1c52"/><g stroke="#1d3fd6" stroke-opacity=".35">{''.join(f'<path d="M{x} 0V700"/>' for x in range(0,1001,100))}{''.join(f'<path d="M0 {y}H1000"/>' for y in range(0,701,100))}</g>
@@ -102,7 +102,7 @@ def areas():
 <polyline class="riv" points="{pl(river)}" fill="none" stroke="#5fa8ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
 <polyline points="{pl(i95)}" fill="none" stroke="#f3f8ff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="10 8"/>
 <g class="rings" transform="translate({jx} {jy})"><circle r="120"/><circle r="240"/><circle r="360"/><path class="sweep" d="M0 0 L0 -380 A380 380 0 0 1 269 -269Z"/></g>
-<text x="{P(30.30,-81.33)[0]}" y="{P(30.30,-81.33)[1]}" class="lbl">Atlantic Ocean</text><text x="{P(30.18,-81.72)[0]-120}" y="{P(30.18,-81.72)[1]}" class="lbl">St. Johns River</text><text x="{P(30.60,-81.64)[0]+8}" y="{P(30.60,-81.64)[1]}" class="lbl sm">I-95</text>
+<text x="{P(30.12,-81.30)[0]-10}" y="{P(30.12,-81.30)[1]}" class="lbl" text-anchor="end">Atlantic Ocean</text><text x="{P(30.18,-81.72)[0]-120}" y="{P(30.18,-81.72)[1]}" class="lbl">St. Johns River</text><text x="{P(30.60,-81.64)[0]+8}" y="{P(30.60,-81.64)[1]}" class="lbl sm">I-95</text>
 {pins}</svg>'''
     cards=''.join(f'<li data-r style="--d:{i*60}ms"><b>{E(n)}</b><span>{E(note)}</span></li>' for i,(n,_,_,note) in enumerate(AREAS))
     body=phero('Service area','Jacksonville<br><span class="hl">and beyond.</span>','Based in Jacksonville and serving the towns around it, north to Nassau County, south to Clay County and out to the beaches.','g17',pos='50% 40%')+f'''
@@ -123,7 +123,7 @@ def contact():
 <a class="ct-c" href="{FB}" target="_blank" rel="noopener">{I["fb"]}<span>Facebook</span><b>East Florida Pressure Washing</b></a>
 <a class="ct-c" href="{MAPS}" target="_blank" rel="noopener">{I["pin"]}<span>Google</span><b>Reviews &amp; profile</b></a>
 <div class="ct-c info">{I["pin"]}<span>Based in</span><b>Jacksonville, FL</b><small>Serving Jacksonville, Callahan, Yulee, Fleming Island, Ponte Vedra Beach and nearby. Call to schedule an estimate.</small></div></div>
-<form class="est" id="estimate" data-r novalidate><h2>Request an estimate</h2><p class="muted">This opens your email app with your details filled in. Nothing is sent until you press send.</p>
+<form class="estf" id="estimate" data-r novalidate><h2>Request an estimate</h2><p class="muted">This opens your email app with your details filled in. Nothing is sent until you press send.</p>
 <div class="f2"><label>Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label></div>
 <div class="f2"><label>Area<select name="area">{ar}<option>Somewhere else nearby</option></select></label><label>Street or neighborhood<input name="where" autocomplete="street-address"></label></div>
 <fieldset><legend>What needs cleaning?</legend><div class="cks">{svc}</div></fieldset>

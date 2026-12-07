@@ -75,3 +75,9 @@
 .intro canvas{position:absolute;inset:0;width:100%;height:100%}.intro-logo{position:relative;width:min(340px,64vw);opacity:0;transform:scale(.92);transition:opacity .6s .2s,transform .8s .2s}.intro.rev .intro-logo{opacity:1;transform:none}
 .intro .lg-i{width:100%;height:auto}.intro-skip{position:absolute;bottom:24px;left:50%;translate:-50% 0;font:600 .75rem var(--fm);color:#c7c3a8;letter-spacing:.1em;text-transform:uppercase}
 .intro.done{opacity:0;pointer-events:none}
+/* desktop diagonal split hero */
+.hero-edge{display:none}
+@media(min-width:1001px){.hero-bg{left:34%;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}.hero-bg img{object-position:30% 40%}
+.hero-veil{background:linear-gradient(90deg,rgba(7,18,51,1) 0 34%,rgba(7,18,51,.55) 44%,rgba(7,18,51,0) 62%),linear-gradient(0deg,rgba(7,18,51,.7),transparent 35%)}
+.hero-edge{display:block;position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(135deg,var(--lime) 0 14px,#6fbf22 14px 28px);clip-path:polygon(43.2% 0,44.6% 0,35.4% 100%,34% 100%);background-size:40px 40px;animation:edge 1.2s linear infinite}
+@keyframes edge{to{background-position:40px 0}}}

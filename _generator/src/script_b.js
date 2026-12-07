@@ -19,13 +19,13 @@ if(intro){let seen=false;try{seen=sessionStorage.getItem('efpw-intro')}catch(e){
    cx.globalCompositeOperation='source-over';if(p>.35)intro.classList.add('rev');if(p<1)requestAnimationFrame(fr);else setTimeout(end,650)};requestAnimationFrame(fr)}}
 /* mist particles (hero + CTA), paused offscreen */
 $$('canvas.mist').forEach(cv=>{if(RM)return;const cx=cv.getContext('2d');let W,H,P=[],run=false;const dpr=Math.min(2,devicePixelRatio||1);
- const rs=()=>{W=cv.width=cv.offsetWidth*dpr;H=cv.height=cv.offsetHeight*dpr;P=Array.from({length:Math.round(W*H/26000/dpr)},()=>({x:Math.random()*W,y:Math.random()*H,r:(1+Math.random()*3.2)*dpr,v:(.2+Math.random()*.7)*dpr,a:.15+Math.random()*.4}))};rs();addEventListener('resize',rs);
+ const rs=()=>{W=cv.width=cv.offsetWidth*dpr;H=cv.height=cv.offsetHeight*dpr;P=Array.from({length:Math.round(W*H/26000/dpr)},()=>({x:Math.random()*W,y:Math.random()*H,r:(.8+Math.random()*2.2)*dpr,v:(.2+Math.random()*.7)*dpr,a:.06+Math.random()*.22}))};rs();addEventListener('resize',rs);
  const fr=()=>{if(!run)return;cx.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.x+=Math.sin(p.y/60)*.4*dpr;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}cx.fillStyle=`rgba(225,240,255,${p.a})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}requestAnimationFrame(fr)};
  new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)requestAnimationFrame(fr)}).observe(cv)});
 /* wash it yourself */
 const wf=$('.wi-frame');
 if(wf){const cv=$('.wi-can',wf),cx=cv.getContext('2d',{willReadFrequently:true}),after=$('.wi-after',wf),cap=$('.wi-cap'),bar=$('.wi-bar i'),pct=$('.wi-pct');let before=new Image(),key=$('.wc-chip').dataset.k,W,H,cleared=false,autoT=null;
- const base=document.querySelector('link[rel=stylesheet]').href.replace(/assets\/styles\.css.*$/,'');
+ const base=document.querySelector('link[href$="styles.css"]').href.replace(/assets\/styles\.css.*$/,'');
  const load=k=>{key=k;cleared=false;cancelAnimationFrame(autoT);wf.classList.remove('washing');before=new Image();before.onload=paint;before.src=base+`assets/img/${k}b-800.webp`;
   after.srcset='';after.src=base+`assets/img/${k}a-800.webp`;after.alt='After cleaning: '+$(`.wc-chip[data-k="${k}"]`).dataset.cap;cap.textContent=$(`.wc-chip[data-k="${k}"]`).dataset.cap};
  const paint=()=>{const r=wf.getBoundingClientRect();W=cv.width=Math.round(r.width*Math.min(2,devicePixelRatio||1));H=cv.height=Math.round(r.height*Math.min(2,devicePixelRatio||1));cx.globalCompositeOperation='source-over';

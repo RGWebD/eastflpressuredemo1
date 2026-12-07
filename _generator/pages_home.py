@@ -15,7 +15,7 @@ def home():
     rv=''.join(f'<div class="car-slide">{review_card(i)}</div>' for i in HOME_REVIEWS)
     mq=''.join(f'<span>{E(s)}</span><i aria-hidden="true"></i>' for s in SERVICES)
     body=f'''<div class="intro" id="intro" aria-hidden="true"><canvas></canvas><div class="intro-logo">{inline_logo('logo-stack-dark.svg','lg-i','in')}</div><span class="intro-skip">Click to skip</span></div>
-<section class="hero"><div class="hero-bg">{img('g11','',sizes='100vw',eager=True)}</div><div class="hero-veil" aria-hidden="true"></div><canvas class="mist hero-mist" aria-hidden="true"></canvas>
+<section class="hero"><div class="hero-bg">{img('g11','',sizes='100vw',eager=True)}</div><div class="hero-veil" aria-hidden="true"></div><div class="hero-edge" aria-hidden="true"></div><canvas class="mist hero-mist" aria-hidden="true"></canvas>
 <div class="wrap hero-in"><a class="trust" href="reviews.html">{stars()}<b>{RATING}</b><span>{RCOUNT} Google reviews</span></a>
 <h1 class="wash-h"><span class="w">Bring</span> <span class="w">back</span> <span class="w">the</span> <span class="w clean">clean.</span></h1>
 <p class="lead">House washing, roof soft washing, driveways, pavers, fences, windows and gutters. Your local cleaning service company, here to serve those in and beyond Jacksonville.</p>

@@ -19,7 +19,7 @@ const lb=$('#tlb');if(lb){const items=$$('.gal-i'),im=$('img',lb),fc=$('figcapti
  lb.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);if(e.key==='Tab'){const f=$$('button',lb);const a=f.indexOf(document.activeElement);if(e.shiftKey&&a<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&a===f.length-1){e.preventDefault();f[0].focus()}}});
  let sx=null;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(i+(d<0?1:-1));sx=null})}
 /* estimate form -> mailto (sends nothing itself) */
-const fm=$('form.est');if(fm){fm.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(fm),out=$('.f-out',fm);
+const fm=$('form.estf');if(fm){fm.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(fm),out=$('.f-out',fm);
  if(!d.get('name')||!d.get('phone')){out.textContent='Please add your name and phone number.';return}
  const sv=d.getAll('svc');const body=`Hi, I'd like a free estimate.\n\nName: ${d.get('name')}\nPhone: ${d.get('phone')}\nArea: ${d.get('area')}\nStreet or neighborhood: ${d.get('where')||'-'}\nServices: ${sv.length?sv.join(', '):'Not sure yet'}\n\n${d.get('msg')||''}\n\n(I'll attach a photo or two.)`;
  fm._mail='mailto:eastfloridapressurewashing@yahoo.com?subject='+encodeURIComponent('Estimate request - '+d.get('name'))+'&body='+encodeURIComponent(body);
