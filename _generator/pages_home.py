@@ -10,7 +10,7 @@ def home():
     k0=WASH_PAIRS[0][0]
     cards=''
     for i,g in enumerate(GROUPS):
-        cards+=f'''<a class="svc-card" href="services/{g["slug"]}.html" data-r style="--d:{i*90}ms"><div class="svc-ph">{img(g["hero"],"",sizes="(max-width:800px) 100vw, 25vw")}</div>
+        cards+=f'''<a class="svc-card" href="services/{g["slug"]}.html" data-r style="--d:{i*90}ms"><div class="svc-ph">{img(g.get("card",g["hero"]) if g["key"]!="house" else "g10a","",sizes="(max-width:800px) 100vw, 25vw")}</div>
 <div class="svc-tx"><span class="svc-ic">{I[g["icon"]]}</span><span class="svc-n">0{i+1}</span><h3>{E(g["name"])}</h3><p>{E(g["tag"])}</p><span class="more">See the work {I["arrow"]}</span></div></a>'''
     rv=''.join(f'<div class="car-slide">{review_card(i)}</div>' for i in HOME_REVIEWS)
     mq=''.join(f'<span>{E(s)}</span><i aria-hidden="true"></i>' for s in SERVICES)

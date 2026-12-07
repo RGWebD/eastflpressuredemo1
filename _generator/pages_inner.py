@@ -54,7 +54,7 @@ def results():
     ch=''.join(f'<button class="fchip" aria-pressed="{"true" if k=="all" else "false"}" data-f="{k}">{n}</button>' for k,n in chips)
     order=['g28','g26','g25','g09','g03','g15','g22','g30','g04','g19','g12','g10']
     pairs=''.join(f'<div class="ba-item" data-tag="{PAIR_TAG[k]}">{pair(k)}</div>' for k in order)
-    gal=['g02','g16','g21','g05','g20','g07','g17','g18','g08','g23','g29','g13','g14','g27','g24']
+    gal=['g16','g21','g05','g20','g07','g17','g18','g08','g23','g29','g13','g14','g27','g24']
     gh=''.join(f'<button class="gal-i" data-full="assets/img/{k}-{"1600" if META[k]["big"] and META[k]["w"]>800 else "800"}.webp" aria-label="Open photo: {E(PH[k])}">{img(k,"",sizes="(max-width:800px) 50vw, 25vw")}</button>' for k in gal)
     body=phero('Before &amp; After','Same spot.<br><span class="hl">Different day.</span>','Real jobs from around Jacksonville, photographed before and after. Drag the handle on each photo to compare.','g02',pos='50% 60%',cta=False)+f'''
 <section class="sec"><div class="wrap"><div class="fchips" role="group" aria-label="Filter before and after photos">{ch}</div><div class="ba-grid wide">{pairs}</div></div></section>
