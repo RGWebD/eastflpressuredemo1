@@ -89,6 +89,6 @@
 .demo.x{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}[data-r]{opacity:1;transform:none}.wash-h .w{background-position:0 0}.hero-stripe::after,.phero-stripe::after{transform:none}.intro{display:none}}
 .phero .btn.ghost,.phero .btn.call.ghost{color:#fff}
-@media(min-width:1001px){.hero h1{font-size:clamp(3rem,6.2vw,6.4rem);max-width:9ch}.hero .lead{max-width:470px}}
+@media(min-width:1001px){.hero h1{font-size:clamp(3rem,6.2vw,6.4rem);max-width:9ch}.hero .lead{max-width:420px}}
 @media(max-width:640px){.hero-veil{background:linear-gradient(0deg,rgba(7,18,51,.96) 20%,rgba(7,18,51,.6) 62%,rgba(7,18,51,.2))}.hero-bg img{object-position:35% 30%}}
 .ap text.end{text-anchor:end}

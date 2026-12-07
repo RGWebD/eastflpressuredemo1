@@ -15,7 +15,7 @@ if(intro){let seen=false;try{seen=sessionStorage.getItem('efpw-intro')}catch(e){
   const fr=t=>{if(done)return;const p=Math.min(1,(t-t0)/T);cx.globalCompositeOperation='destination-out';
    for(let k=0;k<passes;k++){const s=k/passes,e=(k+1)/passes;if(p<s)break;const q=Math.min(1,(p-s)/(e-s));const ltr=k%2===0;const x=ltr?q*W*1.05:W-q*W*1.05;
     const y=k*band;cx.beginPath();if(ltr)cx.rect(0,y,x,band);else cx.rect(x,y,W-x,band);cx.fill();
-    if(q<1){cx.globalCompositeOperation='source-over';const gr=cx.createRadialGradient(x,y+band/2,0,x,y+band/2,band*.7);gr.addColorStop(0,'rgba(220,240,255,.55)');gr.addColorStop(1,'rgba(220,240,255,0)');cx.fillStyle=gr;cx.fillRect(x-band,y,band*2,band);cx.globalCompositeOperation='destination-out'}}
+}
    cx.globalCompositeOperation='source-over';if(p>.35)intro.classList.add('rev');if(p<1)requestAnimationFrame(fr);else setTimeout(end,650)};requestAnimationFrame(fr)}}
 /* mist particles (hero + CTA), paused offscreen */
 $$('canvas.mist').forEach(cv=>{if(RM)return;const cx=cv.getContext('2d');let W,H,P=[],run=false;const dpr=Math.min(2,devicePixelRatio||1);

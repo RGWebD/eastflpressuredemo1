@@ -94,7 +94,7 @@ def areas():
     def pl(pts): return ' '.join(f'{x},{y}' for x,y in (P(a,b) for a,b in pts))
     cx=P(30.71,-81.44)
     ocean='M'+' L'.join(f'{x},{y}' for x,y in (P(a,b) for a,b in coast))+' L1000,700 L1000,0Z'
-    pins=''.join(f'<g class="ap" style="--i:{i}" transform="translate({P(la,ln)[0]} {P(la,ln)[1]})"><circle class="ap-r" r="18"/><circle r="8"/><text x="{-14 if P(la,ln)[0]>780 else 14}" y="-12" class="{"end" if P(la,ln)[0]>780 else ""}">{E(n)}</text></g>' for i,(n,la,ln,_) in enumerate(AREAS))
+    pins=''.join(f'<g class="ap" style="--i:{i}" transform="translate({P(la,ln)[0]} {P(la,ln)[1]})"><circle class="ap-r" r="18"/><circle r="8"/><text x="{-14 if P(la,ln)[0]>780 else 14}" y="{34 if P(la,ln)[0]>780 else -12}" class="{"end" if P(la,ln)[0]>780 else ""}">{E(n)}</text></g>' for i,(n,la,ln,_) in enumerate(AREAS))
     jx,jy=P(30.332,-81.656)
     svg=f'''<svg class="amap" viewBox="0 0 1000 700" role="img" aria-label="Stylized map of the service area around Jacksonville">
 <rect width="1000" height="700" fill="#0b1c52"/><g stroke="#1d3fd6" stroke-opacity=".35">{''.join(f'<path d="M{x} 0V700"/>' for x in range(0,1001,100))}{''.join(f'<path d="M0 {y}H1000"/>' for y in range(0,701,100))}</g>
