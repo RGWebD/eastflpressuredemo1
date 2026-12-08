@@ -12,13 +12,20 @@
 - Facebook: https://www.facebook.com/profile.php?id=100084247641778
 - Google Maps: https://www.google.com/maps/place/East+Florida+Pressure+Washing/@30.34499,-81.683107,10z/data=!4m6!3m5!1s0x2e1ce07727f0bdd7:0x2def503912a75bde!8m2!3d30.34499!4d-81.683107!16s%2Fg%2F11kryl_qqk
 
-## Service area
-- Jacksonville, FL (Home base)
-- Callahan, FL (Nassau County)
-- Yulee, FL (Nassau County)
-- Fleming Island, FL (Including Pace Island)
-- Ponte Vedra Beach, FL (St. Johns County)
-- Deerwood, FL (Southside Jacksonville)
+## Service areas
+East Florida Pressure Washing is based in Jacksonville, FL and serves Jacksonville and nearby in five areas. Each area has its own page:
+- [St. Johns County](https://rgwebd.github.io/eastflpressuredemo1/areas/st-johns-county.html): Julington Creek & Fruit Cove, Nocatee, Ponte Vedra Beach
+- [Southside & Mandarin](https://rgwebd.github.io/eastflpressuredemo1/areas/southside-mandarin.html): Queens Harbour, Mandarin, Deerwood, Bartram Park
+- [In-Town Jacksonville](https://rgwebd.github.io/eastflpressuredemo1/areas/in-town-jacksonville.html): San Jose & Beauclerc, San Marco, Ortega, Riverside & Avondale
+- [Clay County](https://rgwebd.github.io/eastflpressuredemo1/areas/clay-county.html): Oakleaf, Asbury Lake, Fleming Island
+- [Northside & Nassau County](https://rgwebd.github.io/eastflpressuredemo1/areas/northside-nassau-county.html): New Berlin & Oceanway, Callahan, Yulee
+- Jacksonville: home page, the whole metro
+- All areas: https://rgwebd.github.io/eastflpressuredemo1/areas.html
+
+Service-area FAQ:
+- Q: What areas does East Florida Pressure Washing serve? A: Jacksonville and the surrounding area, including St. Johns County (Julington Creek, Fruit Cove, Nocatee, Ponte Vedra Beach), Southside and Mandarin (Queens Harbour, Mandarin, Deerwood, Bartram Park), in-town Jacksonville (San Jose, Beauclerc, San Marco, Ortega, Riverside, Avondale), Clay County (Oakleaf, Asbury Lake, Fleming Island) and the Northside and Nassau County (New Berlin, Oceanway, Callahan, Yulee).
+- Q: Where is East Florida Pressure Washing based? A: It is a Jacksonville, Florida company and travels to its customers. There is no storefront, so the crew comes to you.
+- Q: How do I find out if you serve my neighborhood? A: Call (904) 240-8705 or send the estimate form with your neighborhood or town. If you are in or around Jacksonville, there is a good chance you are on the route.
 
 ## Services
 - House washing
@@ -37,7 +44,7 @@
 - Soffit cleaning
 
 ## Pages
-- [East Florida Pressure Washing | Jacksonville House, Roof & Driveway Cleaning](https://rgwebd.github.io/eastflpressuredemo1/): House washing, roof soft washing, driveway, paver, fence, window and gutter cleaning in Jacksonville, FL. Rated 5.0 from 78 Google reviews. Call (904) 240-8705.
+- [Pressure Washing in Jacksonville, FL | East Florida Pressure Washing](https://rgwebd.github.io/eastflpressuredemo1/): Jacksonville pressure washing: house washing, roof soft washing, driveway, paver, fence, window and gutter cleaning. Rated 5.0 from 78 Google reviews. Call (904) 240-8705.
 - [Pressure Washing & Soft Washing Services | East Florida Pressure Washing](https://rgwebd.github.io/eastflpressuredemo1/services.html): House and roof soft washing, driveway, sidewalk, paver and patio cleaning, fence and deck cleaning, windows, gutters and soffits in Jacksonville, FL.
 - [House & Roof Soft Washing in Jacksonville, FL | East Florida Pressure Washing](https://rgwebd.github.io/eastflpressuredemo1/services/house-roof-soft-wash.html): House washing and roof soft washing that lifts the green and black streaks off siding, stucco, brick and shingles, with shrubs and plants protected the whole time. Call (904) 240-8705 for a free estimate.
 - [Driveways, Concrete & Pavers in Jacksonville, FL | East Florida Pressure Washing](https://rgwebd.github.io/eastflpressuredemo1/services/concrete-pavers.html): Driveways, sidewalks, walkways, courtyards, patios and pavers cleaned back to their real color, with even passes and no zebra stripes left behind. Call (904) 240-8705 for a free estimate.
@@ -47,8 +54,13 @@
 - [Before & After Pressure Washing Photos | East Florida Pressure Washing](https://rgwebd.github.io/eastflpressuredemo1/results.html): Real before and after photos of roofs, siding, driveways, courtyards, walkways, fences and soffits cleaned by East Florida Pressure Washing in Jacksonville, FL.
 - [Reviews | East Florida Pressure Washing | 5.0 on Google](https://rgwebd.github.io/eastflpressuredemo1/reviews.html): East Florida Pressure Washing is rated 5.0 from 78 Google reviews. Read what Jacksonville homeowners say about James and the work.
 - [About | East Florida Pressure Washing | Jacksonville, FL](https://rgwebd.github.io/eastflpressuredemo1/about.html): East Florida Pressure Washing is a local, hands-on pressure washing and soft washing company in Jacksonville, Florida. Meet James and see how a job goes.
-- [Service Area | Pressure Washing in Jacksonville, Yulee, Callahan, Fleming Island & Ponte Vedra Beach](https://rgwebd.github.io/eastflpressuredemo1/areas.html): East Florida Pressure Washing serves Jacksonville, Callahan, Yulee, Fleming Island, Ponte Vedra Beach, Deerwood and nearby areas of Northeast Florida.
 - [Contact & Free Estimate | East Florida Pressure Washing | (904) 240-8705](https://rgwebd.github.io/eastflpressuredemo1/contact.html): Call (904) 240-8705 or request a free pressure washing estimate from East Florida Pressure Washing in Jacksonville, FL.
+- [Service Areas | Pressure Washing in Jacksonville, St. Johns, Clay & Nassau County, FL](https://rgwebd.github.io/eastflpressuredemo1/areas.html): Pressure washing and soft washing in Jacksonville and nearby: St. Johns County, Southside and Mandarin, San Marco, Riverside, Clay County, Callahan and Yulee. Call (904) 240-8705.
+- [Pressure Washing in St. Johns County, FL | Nocatee, Ponte Vedra Beach, Julington Creek](https://rgwebd.github.io/eastflpressuredemo1/areas/st-johns-county.html): House washing, roof soft washing, driveway, paver and window cleaning in Nocatee, Ponte Vedra Beach, Julington Creek and Fruit Cove. Call (904) 240-8705 for an estimate.
+- [Pressure Washing in Southside & Mandarin, Jacksonville FL | Deerwood, Queens Harbour, Bartram Park](https://rgwebd.github.io/eastflpressuredemo1/areas/southside-mandarin.html): House washing, roof soft washing, driveways, pavers and gutters in Mandarin, Deerwood, Queens Harbour and Bartram Park, Jacksonville. Call (904) 240-8705 for an estimate.
+- [Pressure Washing in San Marco, Ortega, Riverside & Avondale, Jacksonville FL](https://rgwebd.github.io/eastflpressuredemo1/areas/in-town-jacksonville.html): Gentle house washing, roof cleaning and walkway cleaning for older homes in San Marco, Ortega, Riverside, Avondale and San Jose. Call (904) 240-8705.
+- [Pressure Washing in Clay County, FL | Fleming Island, Oakleaf, Asbury Lake](https://rgwebd.github.io/eastflpressuredemo1/areas/clay-county.html): House washing, roof soft washing, driveway, paver and fence cleaning in Fleming Island, Oakleaf and Lake Asbury, Clay County. Call (904) 240-8705 for an estimate.
+- [Pressure Washing in Callahan, Yulee & Jacksonville Northside, FL](https://rgwebd.github.io/eastflpressuredemo1/areas/northside-nassau-county.html): House washing, roof soft washing, driveways, fences and commercial cleaning in Callahan, Yulee, Oceanway and New Berlin. Call (904) 240-8705 for an estimate.
 
 ## Service groups
 ### House & Roof Soft Washing

@@ -1,6 +1,11 @@
 import os, json, re, html, datetime
 from data import *
-D=os.path.dirname(os.path.abspath(__file__)); OUT=os.path.join(D,'site')
+from areas_data import AREA_PAGES, LDNAMES, COUNTY, HOME_FAQS, HUB_FAQS
+D=os.path.dirname(os.path.abspath(__file__))
+# EFPW_PREVIEW=1 builds the unapproved preview: noindex on every page, output in site-preview/ (URLs inside still point at the real domain)
+PREVIEW=os.environ.get('EFPW_PREVIEW')=='1'
+OUT=os.path.join(D,'site-preview' if PREVIEW else 'site')
+PLACES=[(pl['name'],ap['slug'],pl['id']) for ap in AREA_PAGES for pl in ap['places']]
 META=json.load(open(os.path.join(D,'photos.json')))
 E=html.escape; TODAY=datetime.date.today().isoformat()
 PAGES=[]  # (path, title, desc, body, extra_ld, crumbs)
@@ -38,20 +43,24 @@ I={
  'chat':'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10h36v22H20l-9 8v-8H6z" fill="currentColor" opacity=".9"/><path d="M14 19h20M14 25h13" stroke="#071233" stroke-width="3" stroke-linecap="round"/></svg>',
  'eye':'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24z" fill="none" stroke="currentColor" stroke-width="3.4"/><circle cx="24" cy="24" r="6.5" fill="currentColor"/></svg>',
 }
-NAV=[('index.html','Home'),('services.html','Services'),('results.html','Before & After'),('reviews.html','Reviews'),('about.html','About'),('areas.html','Service Area'),('contact.html','Contact')]
+NAV=[('index.html','Home'),('services.html','Services'),('results.html','Before & After'),('reviews.html','Reviews'),('about.html','About'),('areas.html','Service Areas'),('contact.html','Contact')]
 def stars(n=5): return '<span class="stars" aria-label="5 out of 5 stars">'+I['star']*n+'</span>'
 def btn_call(cls=''): return f'<a class="btn call {cls}" href="tel:{TEL}">{I["phone"]}<span>{PHONE}</span></a>'
 def btn_est(cls='',label='Free estimate'): return f'<a class="btn est {cls}" href="contact.html#estimate">{label}{I["arrow"]}</a>'
 def header(cur):
     dd=''.join(f'<a href="services/{g["slug"]}.html"><span class="ddi">{I[g["icon"]]}</span><span><b>{E(g["name"])}</b><small>{E(g["tag"])}</small></span></a>' for g in GROUPS)
+    adl=''.join(f'<a href="areas/{x["slug"]}.html"><span class="ddi">{I["pin"]}</span><span><b>{E(x["name"])}</b><small>{E(", ".join(pl["name"] for pl in x["places"]))}</small></span></a>' for x in AREA_PAGES)
+    amacc=''.join(f'<a href="areas/{x["slug"]}.html">{E(x["name"])}</a>' for x in AREA_PAGES)
     items=''
     for h,t in NAV:
         a=' aria-current="page"' if h==cur else ''
         if h=='services.html':
             items+=f'<li class="has-dd"><a href="{h}"{a}>{t}</a><button class="dd-btn" aria-expanded="false" aria-label="Show service pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><div class="dd-panel">{dd}<a class="dd-all" href="services.html">All services {I["arrow"]}</a></div></li>'
+        elif h=='areas.html':
+            items+=f'<li class="has-dd"><a href="{h}"{a}>{t}</a><button class="dd-btn" aria-expanded="false" aria-label="Show service area pages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button><div class="dd-panel dd-areas"><a href="index.html"><span class="ddi">{I["pin"]}</span><span><b>Jacksonville</b><small>Home base, the whole metro</small></span></a>{adl}<a class="dd-all" href="areas.html">All service areas {I["arrow"]}</a></div></li>'
         elif h!='index.html': items+=f'<li><a href="{h}"{a}>{t}</a></li>'
     macc=''.join(f'<a href="services/{g["slug"]}.html">{E(g["name"])}</a>' for g in GROUPS)
-    mob=''.join((f'<a href="{h}">{t}</a>' if h!='services.html' else f'<a href="{h}">{t}</a><div class="m-sub">{macc}</div>') for h,t in NAV)
+    mob=''.join((f'<a href="{h}">{t}</a>' if h not in ('services.html','areas.html') else f'<a href="{h}">{t}</a><div class="m-sub">{macc if h=="services.html" else amacc}</div>') for h,t in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <div class="prog" aria-hidden="true"><i></i></div>
 <header class="hdr" id="hdr"><div class="hdr-in">
@@ -65,13 +74,15 @@ def footer():
     gl=''.join(f'<li><a href="services/{g["slug"]}.html">{E(g["name"])}</a></li>' for g in GROUPS)
     pl=''.join(f'<li><a href="{h}">{t}</a></li>' for h,t in NAV)
     ar=', '.join(a[0] for a in AREAS)
+    fa=''.join(f'<li><a href="areas/{x["slug"]}.html">{E(x["name"])}</a></li>' for x in AREA_PAGES)
     return f'''<footer class="foot"><div class="foot-stripe" aria-hidden="true"></div><div class="wrap foot-grid">
 <div class="fcol fbrand">{inline_logo('logo-stack-dark.svg','lg-s','fs')}<p>{E(OWNER_QUOTE)}</p>
 <div class="soc"><a href="{FB}" target="_blank" rel="noopener" aria-label="Facebook">{I["fb"]}</a><a href="{MAPS}" target="_blank" rel="noopener" aria-label="Google Maps">{I["pin"]}</a></div></div>
 <div class="fcol"><h2>Services</h2><ul>{gl}</ul></div>
+<div class="fcol"><h2>Service areas</h2><ul><li><a href="areas.html">All areas</a></li><li><a href="index.html">Jacksonville</a></li>{fa}</ul></div>
 <div class="fcol"><h2>Pages</h2><ul>{pl}</ul></div>
 <div class="fcol"><h2>Contact</h2><ul class="fct"><li><a href="tel:{TEL}">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
-<li>Based in Jacksonville, FL. Serving {ar} and nearby.</li><li>Call or email to schedule an estimate.</li>
+<li>Based in Jacksonville, FL. Serving Jacksonville, St. Johns, Clay and Nassau counties and nearby.</li><li>Call or email to schedule an estimate.</li>
 <li><a href="{FB}" target="_blank" rel="noopener">Facebook</a> · <a href="{MAPS}" target="_blank" rel="noopener">Google reviews</a></li></ul></div>
 </div><div class="wrap foot-base"><span>© {datetime.date.today().year} {NAME}. Jacksonville, Florida.</span><span>Design preview by <a href="https://rgwebd.com/" target="_blank" rel="noopener">RGWebD</a></span></div></footer>
 <div class="mbar" id="mbar"><a href="tel:{TEL}" class="mb-call">{I["phone"]}Call</a><a href="contact.html#estimate" class="mb-est">Free estimate</a></div>
@@ -81,7 +92,7 @@ def org_ld():
      "telephone":"+1-904-240-8705","email":EMAIL,"description":"Pressure washing and soft washing company in Jacksonville, Florida: house washing, roof soft washing, driveways, pavers, fences, decks, windows, gutters and soffits.",
      "slogan":OWNER_QUOTE,"image":BASE+"assets/og.jpg","logo":BASE+"assets/brand/fav-512.png",
      "address":{"@type":"PostalAddress","addressLocality":"Jacksonville","addressRegion":"FL","addressCountry":"US"},
-     "areaServed":[{"@type":"City","name":a[0]+", FL"} for a in AREAS]+[{"@type":"AdministrativeArea","name":c} for c in ("Duval County, FL","Nassau County, FL","Clay County, FL","St. Johns County, FL")],
+     "areaServed":[{"@type":"City","name":"Jacksonville, FL"}]+[{"@type":"Place","name":n+", FL"} for k in LDNAMES for n in LDNAMES[k]]+[{"@type":"AdministrativeArea","name":c} for c in ("Duval County, FL","Nassau County, FL","Clay County, FL","St. Johns County, FL")],
      "sameAs":[FB,MAPS],"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":RCOUNT,"bestRating":"5"},
      "knowsAbout":SERVICES,
      "hasOfferCatalog":{"@type":"OfferCatalog","name":"Exterior cleaning services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":s}} for s in SERVICES]}}
@@ -97,12 +108,12 @@ def render(p):
     bc=''
     if p['crumbs'] and len(p['crumbs'])>1:
         bc='<nav class="bc wrap" aria-label="Breadcrumb"><ol>'+''.join((f'<li><a href="{u or "index.html"}">{E(n)}</a></li>' if i<len(p['crumbs'])-1 else f'<li aria-current="page">{E(n)}</li>') for i,(n,u) in enumerate(p['crumbs']))+'</ol></nav>'
-    cur=path if path in [h for h,_ in NAV] else ('services.html' if path.startswith('services/') else '')
+    cur=path if path in [h for h,_ in NAV] else ('services.html' if path.startswith('services/') else ('areas.html' if path.startswith('areas/') else ''))
     h=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(p['title'])}</title><meta name="description" content="{E(p['desc'])}"><link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{NAME}"><meta property="og:title" content="{E(p['title'])}"><meta property="og:description" content="{E(p['desc'])}"><meta property="og:url" content="{canon}"><meta property="og:image" content="{BASE}assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(p['title'])}"><meta name="twitter:description" content="{E(p['desc'])}"><meta name="twitter:image" content="{BASE}assets/og.jpg">
-<meta name="theme-color" content="#071233"><link rel="icon" href="assets/brand/favicon.ico" sizes="any"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/brand/fav-180.png">
+{'<meta name="robots" content="noindex,nofollow">' if PREVIEW else ''}<meta name="theme-color" content="#071233"><link rel="icon" href="assets/brand/favicon.ico" sizes="any"><link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/brand/fav-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">{ldh}</head>

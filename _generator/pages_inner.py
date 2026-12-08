@@ -49,6 +49,7 @@ def group_page(gi):
     rvs=[i for i,r in enumerate(REVIEWS) if g['key'] in r[3]][:3]
     rvh=('<section class="sec rv-sec slim"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">From the reviews</p><h2>What customers said</h2></div><div class="rv-grid">'+''.join(review_card(i,'rv') for i in rvs)+'</div></div></section>') if rvs else ''
     sib=''.join(f'<a class="sib" href="services/{x["slug"]}.html"><span class="svc-ic">{I[x["icon"]]}</span><b>{E(x["name"])}</b>{I["arrow"]}</a>' for x in GROUPS if x is not g)
+    aw=''.join(f'<a href="areas/{x["slug"]}.html"><b>{E(x["name"])}</b><small>{E(", ".join(p["name"] for p in x["places"]))}</small></a>' for x in AREA_PAGES)
     surf_title='Property types' if g['key']=='commercial' else 'Surfaces & materials'
     body=phero(f'Service · 0{gi+1}',E(g['name']),E(g['lead']),g['hero'],pos='50% 45%')+f'''
 <section class="sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">{E(g["tag"])}</p><h2>What’s included</h2></div><div class="incs">{its}</div></div></section>
@@ -60,10 +61,11 @@ def group_page(gi):
 <section class="sec proc-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">How it goes</p><h2>Four steps,<br>start to finish.</h2></div><div class="proc"><div class="proc-rail" aria-hidden="true"><i></i></div><ol class="p4">{steps}</ol></div></div></section>
 {rvh}
 <section class="sec"><div class="wrap faq-wrap"><div class="sec-head" data-r><p class="eyebrow">Questions</p><h2>Good to know</h2></div>{faq_html(g["faqs"])}</div></section>
+<section class="sec sib-sec"><div class="wrap"><p class="eyebrow">Where we do this</p><h2 class="aw-h">{E(g["name"])} in Jacksonville and nearby</h2><div class="awhere">{aw}</div></div></section>
 <section class="sec sib-sec"><div class="wrap"><p class="eyebrow">Other services</p><div class="sibs">{sib}</div></div></section>
 {cta_band('Get a commercial or HOA estimate' if g['key']=='commercial' else f'Get a {g["short"].lower()} estimate')}'''
     ld=[{"@context":"https://schema.org","@type":"Service","name":g['name'],"serviceType":[a for a,_ in g['items']],"description":g['lead'],"provider":{"@id":BASE+"#business"},
-         "areaServed":[{"@type":"City","name":a[0]+", FL"} for a in AREAS],"url":BASE+f'services/{slug}.html'},faq_ld(g['faqs'])]
+         "areaServed":[{"@type":"City","name":"Jacksonville, FL"}]+[{"@type":"Place","name":n+", FL"} for k in LDNAMES for n in LDNAMES[k]],"url":BASE+f'services/{slug}.html'},faq_ld(g['faqs'])]
     page(f'services/{slug}.html',f'{g["name"]} in Jacksonville, FL | {NAME}',f'{g["lead"]} Call (904) 240-8705 for a free estimate.'[:300],body,ld,[('Home',''),('Services','services.html'),(g['name'],f'services/{slug}.html')])
 def results():
     chips=[('all','All'),('house','House & roof'),('concrete','Concrete & pavers'),('fence','Fences'),('gutters','Gutters & soffits')]
@@ -100,36 +102,11 @@ def about():
 <div class="why-c" data-r>{I["clock"]}<h3>Shows up when he says</h3><p>“He communicated with me and showed up when he said he would.” <em>Mary</em></p></div></div></div></section>
 {process()}{cta_band()}'''
     page('about.html',f'About | {NAME} | Jacksonville, FL','East Florida Pressure Washing is a local, hands-on pressure washing and soft washing company in Jacksonville, Florida. Meet James and see how a job goes.',body,[],[('Home',''),('About','about.html')])
-def areas():
-    # projection to 1000x700 viewBox
-    lat0,lat1,lng0,lng1=30.72,29.98,-81.98,-81.28
-    def P(la,ln): return (round((ln-lng0)/(lng1-lng0)*1000), round((la-lat0)/(lat1-lat0)*700))
-    coast=[(30.71,-81.44),(30.62,-81.43),(30.50,-81.42),(30.40,-81.40),(30.30,-81.39),(30.20,-81.36),(30.10,-81.33),(30.00,-81.30)]
-    river=[(30.40,-81.42),(30.39,-81.52),(30.36,-81.60),(30.33,-81.65),(30.30,-81.68),(30.22,-81.69),(30.15,-81.70),(30.08,-81.70),(30.00,-81.68)]
-    i95=[(30.71,-81.62),(30.55,-81.62),(30.42,-81.66),(30.33,-81.66),(30.22,-81.58),(30.12,-81.50),(30.00,-81.44)]
-    def pl(pts): return ' '.join(f'{x},{y}' for x,y in (P(a,b) for a,b in pts))
-    cx=P(30.71,-81.44)
-    ocean='M'+' L'.join(f'{x},{y}' for x,y in (P(a,b) for a,b in coast))+' L1000,700 L1000,0Z'
-    pins=''.join(f'<g class="ap" style="--i:{i}" transform="translate({P(la,ln)[0]} {P(la,ln)[1]})"><circle class="ap-r" r="18"/><circle r="8"/><text x="{-14 if P(la,ln)[0]>780 else 14}" y="{34 if P(la,ln)[0]>780 else -12}" class="{"end" if P(la,ln)[0]>780 else ""}">{E(n)}</text></g>' for i,(n,la,ln,_) in enumerate(AREAS))
-    jx,jy=P(30.332,-81.656)
-    svg=f'''<svg class="amap" viewBox="0 0 1000 700" role="img" aria-label="Stylized map of the service area around Jacksonville">
-<rect width="1000" height="700" fill="#0b1c52"/><g stroke="#1d3fd6" stroke-opacity=".35">{''.join(f'<path d="M{x} 0V700"/>' for x in range(0,1001,100))}{''.join(f'<path d="M0 {y}H1000"/>' for y in range(0,701,100))}</g>
-<path d="{ocean}" fill="#123a8a"/><polyline points="{pl(coast)}" fill="none" stroke="#8ee03a" stroke-width="3"/>
-<polyline class="riv" points="{pl(river)}" fill="none" stroke="#5fa8ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
-<polyline points="{pl(i95)}" fill="none" stroke="#f3f8ff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="10 8"/>
-<g class="rings" transform="translate({jx} {jy})"><circle r="120"/><circle r="240"/><circle r="360"/><path class="sweep" d="M0 0 L0 -380 A380 380 0 0 1 269 -269Z"/></g>
-<text x="{P(30.12,-81.30)[0]-10}" y="{P(30.12,-81.30)[1]}" class="lbl" text-anchor="end">Atlantic Ocean</text><text x="{P(30.18,-81.72)[0]-120}" y="{P(30.18,-81.72)[1]}" class="lbl">St. Johns River</text><text x="{P(30.60,-81.64)[0]+8}" y="{P(30.60,-81.64)[1]}" class="lbl sm">I-95</text>
-{pins}</svg>'''
-    cards=''.join(f'<li data-r style="--d:{i*60}ms"><b>{E(n)}</b><span>{E(note)}</span></li>' for i,(n,_,_,note) in enumerate(AREAS))
-    body=phero('Service area','Jacksonville<br><span class="hl">and beyond.</span>','Based in Jacksonville and serving the towns around it, north to Nassau County, south to Clay County and out to the beaches.','g17',pos='50% 40%')+f'''
-<section class="sec area-sec"><div class="wrap area-grid"><div class="amap-wrap" data-r>{svg}<p class="note">Stylized map, approximate positions, not to scale</p></div>
-<div><p class="eyebrow">Recent stops</p><h2>Where the trailer’s been.</h2><p>Recent jobs have gone to each of these places. Not on the list? Call anyway. If you are in or around Jacksonville, there’s a good chance you are on the route.</p><ul class="area-list">{cards}</ul><div class="ctas">{btn_call()}</div></div></div></section>{cta_band()}'''
-    page('areas.html',f'Service Area | Pressure Washing in Jacksonville, Yulee, Callahan, Fleming Island & Ponte Vedra Beach','East Florida Pressure Washing serves Jacksonville, Callahan, Yulee, Fleming Island, Ponte Vedra Beach, Deerwood and nearby areas of Northeast Florida.',body,[],[('Home',''),('Service Area','areas.html')])
 def contact():
     svc=''.join(f'<label class="ck"><input type="checkbox" name="svc" value="{E(s)}"><span>{E(s)}</span></label>' for s in SERVICES+['Commercial or HOA property'])
-    ar=''.join(f'<option>{E(a[0])}</option>' for a in AREAS)
+    ar='<option>Jacksonville</option>'+''.join(f'<optgroup label="{E(ap["name"])}">'+''.join(f'<option>{E(p["name"])}</option>' for p in ap["places"])+'</optgroup>' for ap in AREA_PAGES)
     faqs=[('How do I get a price?','Call (904) 240-8705 or send the estimate form. Pricing comes from an estimate, because every property is different.'),
-          ('What areas do you serve?','Jacksonville and nearby, including Callahan, Yulee, Fleming Island, Ponte Vedra Beach and Deerwood.'),
+          ('What areas do you serve?','Jacksonville and nearby, including St. Johns County, Southside and Mandarin, in-town neighborhoods like San Marco and Riverside, Clay County, and the Northside and Nassau County. See the service areas page for the full list.'),
           ('What do you clean?','Houses, roofs, driveways, sidewalks, pavers, patios, fences, decks, windows, gutters and soffits, plus mold, algae and rust removal.'),
           ('Will you protect my plants?','Yes. Shrub protection is part of the service.')]
     body=phero('Contact','Let’s get it<br><span class="hl">clean.</span>','Call for a free estimate, or send the form and it opens an email with everything filled in.','g16',pos='50% 70%',cta=False)+f'''
@@ -138,7 +115,7 @@ def contact():
 <a class="ct-c" href="mailto:{EMAIL}">{I["mail"]}<span>Email</span><b class="em">{EMAIL}</b></a>
 <a class="ct-c" href="{FB}" target="_blank" rel="noopener">{I["fb"]}<span>Facebook</span><b>East Florida Pressure Washing</b></a>
 <a class="ct-c" href="{MAPS}" target="_blank" rel="noopener">{I["pin"]}<span>Google</span><b>Reviews &amp; profile</b></a>
-<div class="ct-c info">{I["pin"]}<span>Based in</span><b>Jacksonville, FL</b><small>Serving Jacksonville, Callahan, Yulee, Fleming Island, Ponte Vedra Beach and nearby. Call to schedule an estimate.</small></div></div>
+<div class="ct-c info">{I["pin"]}<span>Based in</span><b>Jacksonville, FL</b><small>Serving Jacksonville, St. Johns, Clay and Nassau counties and nearby. Call to schedule an estimate.</small></div></div>
 <form class="estf" id="estimate" data-r novalidate><h2>Request an estimate</h2><p class="muted">This opens your email app with your details filled in. Nothing is sent until you press send.</p>
 <div class="f2"><label>Name<input name="name" autocomplete="name" required></label><label>Phone<input name="phone" type="tel" autocomplete="tel" required></label></div>
 <div class="f2"><label>Area<select name="area">{ar}<option>Somewhere else nearby</option></select></label><label>Street or neighborhood<input name="where" autocomplete="street-address"></label></div>
@@ -154,4 +131,4 @@ def notfound():
 def build_pages():
     services_hub()
     for i in range(len(GROUPS)): group_page(i)
-    results(); reviews(); about(); areas(); contact(); notfound()
+    results(); reviews(); about(); contact(); notfound()
