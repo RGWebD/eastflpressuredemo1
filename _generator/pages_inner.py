@@ -53,7 +53,7 @@ def group_page(gi):
     body=phero(f'Service · 0{gi+1}',E(g['name']),E(g['lead']),g['hero'],pos='50% 45%')+f'''
 <section class="sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">{E(g["tag"])}</p><h2>What’s included</h2></div><div class="incs">{its}</div></div></section>
 <section class="sec surf-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">{surf_title}</p><h2>{"Who it’s for" if g["key"]=="commercial" else "What we clean on"}</h2></div><ul class="surfs">{surf}</ul></div></section>
-<section class="sec prob-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">Problems it fixes</p><h2>Gone after<br>one wash.</h2></div><div class="prob-grid {"has-ph" if pimg else ""}">{pimg}<div class="probs">{prob}</div></div></div></section>
+<section class="sec prob-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">Problems it fixes</p><h2>What a wash<br>takes off.</h2></div><div class="prob-grid {"has-ph" if pimg else ""}">{pimg}<div class="probs">{prob}</div></div></div></section>
 <section class="sec meth-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">The method</p><h2>Right pressure<br>for the surface.</h2></div><div class="meths">{meth}</div></div></section>
 <section class="sec ba-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">Real jobs</p><h2>Before &amp; after</h2><a class="link" href="results.html">All before &amp; afters {I["arrow"]}</a></div><div class="ba-grid">{pairs}</div>
 {phsh}</div></section>
