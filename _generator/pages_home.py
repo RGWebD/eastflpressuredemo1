@@ -9,7 +9,7 @@ def home():
     chips=''.join(f'<button class="wc-chip" role="tab" aria-selected="{"true" if i==0 else "false"}" data-k="{k}" data-cap="{E(PH[k])}">{lab}</button>' for i,(k,lab) in enumerate(WASH_PAIRS))
     k0=WASH_PAIRS[0][0]
     cards=''
-    for i,g in enumerate(GROUPS):
+    for i,g in enumerate([x for x in GROUPS if x['key']!='commercial']):
         cards+=f'''<a class="svc-card" href="services/{g["slug"]}.html" data-r style="--d:{i*90}ms"><div class="svc-ph">{img(g.get("card",g["hero"]) if g["key"]!="house" else "g10a","",sizes="(max-width:800px) 100vw, 25vw")}</div>
 <div class="svc-tx"><span class="svc-ic">{I[g["icon"]]}</span><span class="svc-n">0{i+1}</span><h3>{E(g["name"])}</h3><p>{E(g["tag"])}</p><span class="more">See the work {I["arrow"]}</span></div></a>'''
     rv=''.join(f'<div class="car-slide">{review_card(i)}</div>' for i in HOME_REVIEWS)
@@ -33,7 +33,8 @@ def home():
 <span class="ba-tag b wi-tb">Before</span><span class="ba-tag a wi-ta">After</span><span class="wi-hint">Drag to wash</span></div><figcaption class="wi-cap">{E(PH[k0])}</figcaption></figure>
 </div></section>
 <section class="sec svc-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">What we clean</p><h2>Top to bottom,<br>roof to driveway.</h2><a class="link" href="services.html">All services {I["arrow"]}</a></div>
-<div class="svc-grid">{cards}</div></div></section>
+<div class="svc-grid">{cards}</div>
+<a class="com-card" href="services/commercial-hoa.html" data-r><div class="com-ph">{img('g30a','',sizes='(max-width:800px) 100vw, 40vw')}</div><div class="com-tx"><span class="svc-ic">{I["building"]}</span><p class="eyebrow">New · For businesses &amp; communities</p><h3>Commercial &amp; HOA</h3><p>Storefronts, sidewalks, dumpster pads, parking areas, pool decks and entrance monuments, one time or on a schedule.</p><span class="more">See commercial &amp; HOA {I["arrow"]}</span></div></a></div></section>
 <section class="sec gauges-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">By the numbers</p><h2>Pressure-tested<br>by the neighbors.</h2></div>
 <div class="gauges" data-r>{gauge('5.0',5,'Google rating','Rated on their Google profile','dec')}{gauge(RCOUNT,100,'Google reviews','From homeowners around Jacksonville','int')}{gauge(len(AREAS),10,'Towns on the route','From Yulee to Ponte Vedra Beach','int')}{gauge(len(SERVICES),20,'Surfaces & services','Roofs, walls, concrete, wood and glass','int')}</div>
 <div class="why">

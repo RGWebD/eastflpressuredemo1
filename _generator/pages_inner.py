@@ -15,40 +15,56 @@ def process():
 def services_hub():
     tabs=''.join(f'<button class="hs-tab" role="tab" id="hst-{k}" aria-controls="hsp-{k}" aria-selected="{"true" if i==0 else "false"}" tabindex="{0 if i==0 else -1}" data-spot="{k}"><span>{i+1}</span>{E(n)}</button>' for i,(k,n,*_) in enumerate(HOUSE_SPOTS))
     gmap={g['key']:g for g in GROUPS}
+    MT=[('Black streaks on the roof','house-roof-soft-wash'),('Green mildew on siding or stucco','house-roof-soft-wash'),('Dark, oily driveway','concrete-pavers'),('Black film on walks and pavers','concrete-pavers'),('Rust stains','concrete-pavers'),('Tire marks','concrete-pavers'),
+        ('Gray, weathered fence','fences-decks'),('Green film on a deck or vinyl fence','fences-decks'),('Stripes on the gutters','windows-gutters-soffits'),('Dirty soffits and windows','windows-gutters-soffits'),('Grimy dumpster pad or loading dock','commercial-hoa'),('Stained entry, courtyard or monument','commercial-hoa')]
+    slugname={g['slug']:g['short'] for g in GROUPS}
+    match=''.join(f'<li data-r style="--d:{(i%4)*50}ms"><a href="services/{s}.html"><b>{E(t)}</b><span>{E(slugname[s])} {I["arrow"]}</span></a></li>' for i,(t,s) in enumerate(MT))
     panels=''.join(f'''<div class="hs-panel" role="tabpanel" id="hsp-{k}" aria-labelledby="hst-{k}" {"hidden" if i else ""}><div class="hs-ph">{img(ph,"",sizes="(max-width:900px) 100vw, 420px")}</div>
 <div class="hs-tx"><p class="eyebrow">{E(gmap[gk]["name"])}</p><h3>{E(n)}</h3><p>{E(d)}</p><a class="btn sm" href="services/{gmap[gk]["slug"]}.html">See {E(gmap[gk]["short"])} {I["arrow"]}</a></div></div>''' for i,(k,n,gk,ph,d) in enumerate(HOUSE_SPOTS))
     groups=''
     for i,g in enumerate(GROUPS):
-        its=''.join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a,b in g['items'])
+        its=''.join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a,b in g['items'][:5])
         groups+=f'''<article class="grp" id="{g["key"]}" data-r><div class="grp-ph">{img(g["hero"],"",sizes="(max-width:900px) 100vw, 45vw")}<span class="grp-n">0{i+1}</span></div>
 <div class="grp-tx"><span class="svc-ic">{I[g["icon"]]}</span><h3>{E(g["name"])}</h3><p>{E(g["lead"])}</p><ul class="ticks">{its}</ul><a class="btn" href="services/{g["slug"]}.html">Explore {E(g["short"])} {I["arrow"]}</a></div></article>'''
-    body=phero('Services','Every surface.<br><span class="hl">One crew.</span>','Fourteen services in four groups, from the roof ridge to the end of the driveway. Tap the house to see which one fits.','g20',pos='50% 60%')+f'''
+    body=phero('Services','Every surface.<br><span class="hl">One crew.</span>','Fourteen services in four residential groups, plus commercial and HOA upkeep, from the roof ridge to the end of the driveway. Tap the house to see which one fits.','g20',pos='50% 60%')+f'''
 <section class="sec house-sec" id="tap-house"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">Tap the house</p><h2>What needs<br>a wash?</h2></div>
 <div class="hs-grid" data-hs><div class="hs-stage">{house_svg(HOUSE_SPOTS)}<p class="note">Illustration, not a real home</p></div>
 <div class="hs-side"><div class="hs-tabs" role="tablist" aria-label="Surfaces">{tabs}</div>{panels}</div></div></div></section>
-<section class="sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">Service groups</p><h2>Four ways<br>to bring it back.</h2></div><div class="grps">{groups}</div></div></section>
+<section class="sec match-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">Match the problem</p><h2>See it? We<br>clean it.</h2></div><ul class="matches">{match}</ul></div></section>
+<section class="sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">Service groups</p><h2>Five ways<br>to bring it back.</h2></div><div class="grps">{groups}</div></div></section>
+<section class="sec com-band"><div class="wrap com-in" data-r><div><p class="eyebrow">Property managers &amp; HOAs</p><h2>Own or manage<br>a property?</h2><p>Storefronts, sidewalks, dumpster pads, loading docks, parking areas, clubhouses, pool decks and entrance monuments, on a one-time or recurring schedule.</p><div class="ctas"><a class="btn lime" href="services/commercial-hoa.html">Commercial &amp; HOA {I["arrow"]}</a>{btn_call("ghost lt")}</div></div><div class="com-ic" aria-hidden="true">{I["building"]}</div></div></section>
 {process()}{cta_band()}'''
     page('services.html',f'Pressure Washing & Soft Washing Services | {NAME}','House and roof soft washing, driveway, sidewalk, paver and patio cleaning, fence and deck cleaning, windows, gutters and soffits in Jacksonville, FL.',body,[],[('Home',''),('Services','services.html')])
 def group_page(gi):
     g=GROUPS[gi]; slug=g['slug']
-    its=''.join(f'<div class="inc" data-r style="--d:{i*70}ms"><span class="inc-n">{i+1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(a,b) in enumerate(g['items']))
+    its=''.join(f'<div class="inc" data-r style="--d:{(i%3)*70}ms"><span class="inc-n">{i+1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(a,b) in enumerate(g['items']))
+    surf=''.join(f'<li data-r style="--d:{(i%3)*60}ms"><b>{E(a)}</b><span>{E(b)}</span></li>' for i,(a,b) in enumerate(g['surfaces']))
+    prob=''.join(f'<div class="prob" data-r style="--d:{(i%2)*70}ms"><h3>{E(a)}</h3><p>{E(b)}</p></div>' for i,(a,b) in enumerate(g['problems']))
+    pimg=f'<figure class="prob-ph" data-r>{img(g["prob_img"],"",sizes="(max-width:900px) 100vw, 40vw")}<figcaption>{E(g["prob_cap"])}</figcaption></figure>' if g.get('prob_img') else ''
+    meth=''.join(f'<div class="meth-c {"alt" if i else ""}" data-r style="--d:{i*90}ms"><span class="meth-k">{E(k)}</span><h3>{E(w)}</h3><p>{E(t)}</p></div>' for i,(k,w,t) in enumerate(g['method']))
+    steps=''.join(f'<li class="ps" data-r style="--d:{i*80}ms"><span class="ps-n">{i+1:02d}</span><h3>{E(a)}</h3><p>{E(b)}</p></li>' for i,(a,b) in enumerate(g['steps']))
     pairs=''.join(pair(k) for k in g['pairs'])
     phs=''.join(f'<figure class="gph" data-r>{img(k,"",sizes="(max-width:800px) 100vw, 33vw")}<figcaption>{E(PH[k])}</figcaption></figure>' for k in g['photos'])
+    phsh=f'<div class="gphs">{phs}</div>' if phs else ''
     rvs=[i for i,r in enumerate(REVIEWS) if g['key'] in r[3]][:3]
     rvh=('<section class="sec rv-sec slim"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">From the reviews</p><h2>What customers said</h2></div><div class="rv-grid">'+''.join(review_card(i,'rv') for i in rvs)+'</div></div></section>') if rvs else ''
     sib=''.join(f'<a class="sib" href="services/{x["slug"]}.html"><span class="svc-ic">{I[x["icon"]]}</span><b>{E(x["name"])}</b>{I["arrow"]}</a>' for x in GROUPS if x is not g)
-    hk=g['hero']
-    body=phero(f'Service · 0{gi+1}',E(g['name']),E(g['lead']),hk,pos='50% 45%')+f'''
+    surf_title='Property types' if g['key']=='commercial' else 'Surfaces & materials'
+    body=phero(f'Service · 0{gi+1}',E(g['name']),E(g['lead']),g['hero'],pos='50% 45%')+f'''
 <section class="sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">{E(g["tag"])}</p><h2>What’s included</h2></div><div class="incs">{its}</div></div></section>
+<section class="sec surf-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">{surf_title}</p><h2>{"Who it’s for" if g["key"]=="commercial" else "What we clean on"}</h2></div><ul class="surfs">{surf}</ul></div></section>
+<section class="sec prob-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">Problems it fixes</p><h2>Gone after<br>one wash.</h2></div><div class="prob-grid {"has-ph" if pimg else ""}">{pimg}<div class="probs">{prob}</div></div></div></section>
+<section class="sec meth-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">The method</p><h2>Right pressure<br>for the surface.</h2></div><div class="meths">{meth}</div></div></section>
 <section class="sec ba-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">Real jobs</p><h2>Before &amp; after</h2><a class="link" href="results.html">All before &amp; afters {I["arrow"]}</a></div><div class="ba-grid">{pairs}</div>
-<div class="gphs">{phs}</div></div></section>
+{phsh}</div></section>
+<section class="sec proc-sec"><div class="wrap"><div class="sec-head" data-r><p class="eyebrow">How it goes</p><h2>Four steps,<br>start to finish.</h2></div><div class="proc"><div class="proc-rail" aria-hidden="true"><i></i></div><ol class="p4">{steps}</ol></div></div></section>
 {rvh}
 <section class="sec"><div class="wrap faq-wrap"><div class="sec-head" data-r><p class="eyebrow">Questions</p><h2>Good to know</h2></div>{faq_html(g["faqs"])}</div></section>
 <section class="sec sib-sec"><div class="wrap"><p class="eyebrow">Other services</p><div class="sibs">{sib}</div></div></section>
-{cta_band(f'Get a {g["short"].lower()} estimate')}'''
+{cta_band('Get a commercial or HOA estimate' if g['key']=='commercial' else f'Get a {g["short"].lower()} estimate')}'''
     ld=[{"@context":"https://schema.org","@type":"Service","name":g['name'],"serviceType":[a for a,_ in g['items']],"description":g['lead'],"provider":{"@id":BASE+"#business"},
          "areaServed":[{"@type":"City","name":a[0]+", FL"} for a in AREAS],"url":BASE+f'services/{slug}.html'},faq_ld(g['faqs'])]
-    page(f'services/{slug}.html',f'{g["name"]} in Jacksonville, FL | {NAME}',f'{g["lead"]} Call (904) 240-8705 for a free estimate.',body,ld,[('Home',''),('Services','services.html'),(g['name'],f'services/{slug}.html')])
+    page(f'services/{slug}.html',f'{g["name"]} in Jacksonville, FL | {NAME}',f'{g["lead"]} Call (904) 240-8705 for a free estimate.'[:300],body,ld,[('Home',''),('Services','services.html'),(g['name'],f'services/{slug}.html')])
 def results():
     chips=[('all','All'),('house','House & roof'),('concrete','Concrete & pavers'),('fence','Fences'),('gutters','Gutters & soffits')]
     ch=''.join(f'<button class="fchip" aria-pressed="{"true" if k=="all" else "false"}" data-f="{k}">{n}</button>' for k,n in chips)
@@ -110,7 +126,7 @@ def areas():
 <div><p class="eyebrow">Recent stops</p><h2>Where the trailer’s been.</h2><p>Recent jobs have gone to each of these places. Not on the list? Call anyway. If you are in or around Jacksonville, there’s a good chance you are on the route.</p><ul class="area-list">{cards}</ul><div class="ctas">{btn_call()}</div></div></div></section>{cta_band()}'''
     page('areas.html',f'Service Area | Pressure Washing in Jacksonville, Yulee, Callahan, Fleming Island & Ponte Vedra Beach','East Florida Pressure Washing serves Jacksonville, Callahan, Yulee, Fleming Island, Ponte Vedra Beach, Deerwood and nearby areas of Northeast Florida.',body,[],[('Home',''),('Service Area','areas.html')])
 def contact():
-    svc=''.join(f'<label class="ck"><input type="checkbox" name="svc" value="{E(s)}"><span>{E(s)}</span></label>' for s in SERVICES)
+    svc=''.join(f'<label class="ck"><input type="checkbox" name="svc" value="{E(s)}"><span>{E(s)}</span></label>' for s in SERVICES+['Commercial or HOA property'])
     ar=''.join(f'<option>{E(a[0])}</option>' for a in AREAS)
     faqs=[('How do I get a price?','Call (904) 240-8705 or send the estimate form. Pricing comes from an estimate, because every property is different.'),
           ('What areas do you serve?','Jacksonville and nearby, including Callahan, Yulee, Fleming Island, Ponte Vedra Beach and Deerwood.'),
